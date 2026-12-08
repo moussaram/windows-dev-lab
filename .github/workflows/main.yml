@@ -1,0 +1,39 @@
+
+name: Windows Development Environment
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 30
+
+    steps:
+      - name: Télécharger le code du dépôt
+        uses: actions/checkout@v4
+
+      - name: Afficher les informations Windows
+        shell: pwsh
+        run: |
+          Write-Host "Environnement Windows prêt"
+          Get-ComputerInfo |
+            Select-Object WindowsProductName,
+                          WindowsVersion,
+                          OsArchitecture
+
+      - name: Vérifier les outils disponibles
+        shell: pwsh
+        run: |
+          Write-Host "Version PowerShell :"
+          $PSVersionTable.PSVersion
+
+          Write-Host "Version Git :"
+          git --version
+
+          Write-Host "Version Python :"
+          python --version
+          
