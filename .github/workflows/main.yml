@@ -1,5 +1,5 @@
 
-name: Windows Development Environment
+name: Moussa - Windows Development Environment
 
 on:
   workflow_dispatch:
@@ -7,33 +7,49 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   windows:
+    name: Windows Server 2022
     runs-on: windows-2022
     timeout-minutes: 30
 
     steps:
-      - name: Télécharger le code du dépôt
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Afficher les informations Windows
+      - name: Identify Windows environment
         shell: pwsh
         run: |
-          Write-Host "Environnement Windows prêt"
+          Write-Host "Bienvenue dans l'environnement Windows de Moussa"
           Get-ComputerInfo |
             Select-Object WindowsProductName,
                           WindowsVersion,
                           OsArchitecture
 
-      - name: Vérifier les outils disponibles
+      - name: Check development tools
         shell: pwsh
         run: |
-          Write-Host "Version PowerShell :"
+          Write-Host "PowerShell:"
           $PSVersionTable.PSVersion
 
-          Write-Host "Version Git :"
+          Write-Host "Git:"
           git --version
 
-          Write-Host "Version Python :"
+          Write-Host "Python:"
           python --version
+
+      - name: Check repository
+        shell: pwsh
+        run: |
+          Write-Host "Repository: $env:GITHUB_REPOSITORY"
+          Write-Host "Branch: $env:GITHUB_REF_NAME"
+          Get-ChildItem
+
+      - name: Finish
+        shell: pwsh
+        run: |
+          Write-Host "Verification completed successfully."
           
